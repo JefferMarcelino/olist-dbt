@@ -1,0 +1,17 @@
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: olist_customers_dataset
+      - name: olist_geolocation_dataset
+      - name: olist_order_items_dataset
+      - name: olist_order_payments_dataset
+      - name: olist_order_reviews_dataset
+      - name: olist_orders_dataset
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 48, period: hour}
+        loaded_at_field: "cast(order_purchase_timestamp as timestamp)"
+      - name: olist_product_category_name_translation
+      - name: olist_products_dataset
+      - name: olist_sellers_dataset
